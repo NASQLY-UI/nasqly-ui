@@ -1,5 +1,6 @@
 /* ==========================================
    1. إعدادات الموقع العامة
+   ألوان الموقع كلها متجمعة هنا (مأخوذة من اللوجو)
    ========================================== */
 
 * {
@@ -9,13 +10,19 @@
 }
 
 :root {
-    --background: #080817;
-    --surface: #111127;
-    --purple: #a32bfa;
-    --purple-light: #c46aff;
-    --text: #ffffff;
-    --text-muted: #aaa9c2;
-    --border: rgba(255, 255, 255, 0.09);
+    --background: #050d08;       /* أسود مخضر */
+    --surface: #0b1a10;          /* خلفية الكروت */
+    --surface-2: #08140c;        /* خلفية الأقسام */
+    --green: #22c55e;            /* الأخضر الأساسي */
+    --green-light: #4ade1b;      /* الأخضر الفاقع (النيون) */
+    --green-dark: #16a34a;       /* أخضر أغمق للـ hover */
+    --mint: #86efac;             /* أخضر فاتح */
+    --silver: #e5e7eb;           /* الفضي */
+    --on-green: #04110a;         /* لون النص فوق الأزرار الخضراء */
+    --text: #f4f7f5;
+    --text-muted: #9db3a5;
+    --border: rgba(134, 239, 172, 0.12);
+    --glow: rgba(34, 197, 94, 0.35);
 }
 
 html {
@@ -40,8 +47,8 @@ button {
 }
 
 ::selection {
-    background: var(--purple);
-    color: white;
+    background: var(--green);
+    color: var(--on-green);
 }
 
 
@@ -58,7 +65,7 @@ button {
     align-items: center;
     gap: 25px;
     border-bottom: 1px solid var(--border);
-    background: rgba(8, 8, 23, 0.94);
+    background: rgba(5, 13, 8, 0.94);
     position: relative;
     z-index: 10;
 }
@@ -68,10 +75,11 @@ button {
     font-weight: 900;
     letter-spacing: 1px;
     white-space: nowrap;
+    color: var(--silver);
 }
 
 .logo span {
-    color: var(--purple-light);
+    color: var(--green-light);
 }
 
 .nav-links {
@@ -88,19 +96,20 @@ button {
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: var(--purple-light);
+    color: var(--green-light);
 }
 
 .nav-links .nav-button {
-    background: var(--purple);
-    color: white;
+    background: var(--green);
+    color: var(--on-green);
+    font-weight: bold;
     padding: 11px 18px;
     border-radius: 7px;
 }
 
 .nav-links .nav-button:hover {
-    background: var(--purple-light);
-    color: white;
+    background: var(--green-light);
+    color: var(--on-green);
 }
 
 /* زر القائمة يظهر على الموبايل فقط */
@@ -109,7 +118,7 @@ button {
     display: none;
     background: transparent;
     border: 1px solid var(--border);
-    color: white;
+    color: var(--silver);
     border-radius: 7px;
     padding: 6px 12px;
     font-size: 24px;
@@ -132,7 +141,7 @@ button {
     isolation: isolate;
 }
 
-/* إضاءة بنفسجية خلف محتوى الصفحة */
+/* إضاءة خضراء خلف محتوى الصفحة */
 
 .hero::before {
     content: "";
@@ -141,7 +150,7 @@ button {
     height: 500px;
     top: 0;
     left: -150px;
-    background: rgba(110, 25, 210, 0.13);
+    background: rgba(34, 197, 94, 0.12);
     filter: blur(100px);
     z-index: -1;
     pointer-events: none;
@@ -153,7 +162,7 @@ button {
 
 .hero-label,
 .section-label {
-    color: var(--purple-light);
+    color: var(--green-light);
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 3px;
@@ -169,7 +178,7 @@ button {
 
 .hero h1 span {
     display: block;
-    color: var(--purple-light);
+    color: var(--green-light);
 }
 
 .hero-description {
@@ -204,28 +213,28 @@ button {
 }
 
 .primary-button {
-    color: white;
+    color: var(--on-green);
     background: linear-gradient(
         110deg,
-        #8c20ed,
-        #bd45ff
+        #16a34a,
+        #4ade1b
     );
-    box-shadow: 0 5px 25px rgba(163, 43, 250, 0.2);
+    box-shadow: 0 5px 25px rgba(34, 197, 94, 0.25);
 }
 
 .primary-button:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 30px rgba(163, 43, 250, 0.35);
+    box-shadow: 0 8px 30px rgba(74, 222, 27, 0.4);
 }
 
 .secondary-button {
     border: 1px solid var(--border);
-    color: white;
+    color: var(--silver);
 }
 
 .secondary-button:hover {
-    border-color: var(--purple-light);
-    color: var(--purple-light);
+    border-color: var(--green-light);
+    color: var(--green-light);
 }
 
 
@@ -251,9 +260,9 @@ button {
 .feature-dot {
     width: 6px;
     height: 6px;
-    background: var(--purple-light);
+    background: var(--green-light);
     border-radius: 50%;
-    box-shadow: 0 0 10px var(--purple);
+    box-shadow: 0 0 10px var(--green);
 }
 
 
@@ -273,7 +282,7 @@ button {
     position: absolute;
     width: 300px;
     height: 300px;
-    background: rgba(145, 25, 250, 0.22);
+    background: rgba(34, 197, 94, 0.22);
     filter: blur(90px);
     border-radius: 50%;
 }
@@ -283,14 +292,14 @@ button {
     max-width: 460px;
     background: linear-gradient(
         145deg,
-        #17172f,
-        #0c0c1c
+        #0f2415,
+        #07120a
     );
-    border: 1px solid rgba(190, 100, 255, 0.25);
+    border: 1px solid rgba(74, 222, 27, 0.25);
     border-radius: 16px;
     position: relative;
     z-index: 1;
-    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
     overflow: hidden;
 }
 
@@ -317,7 +326,7 @@ button {
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: #a32bfa;
+    background: var(--green-light);
 }
 
 .card-dots span:nth-child(2) {
@@ -337,20 +346,20 @@ button {
 }
 
 .code-comment {
-    color: #77758f;
+    color: #6b8574;
     margin-bottom: 12px;
 }
 
 .code-purple {
-    color: #c46aff;
+    color: #4ade1b;   /* الكلمات المفتاحية: أخضر نيون */
 }
 
 .code-blue {
-    color: #6fc7ff;
+    color: #e5e7eb;   /* الأسماء: فضي */
 }
 
 .code-pink {
-    color: #ff8bc9;
+    color: #86efac;   /* النصوص: أخضر فاتح */
 }
 
 .code-indent {
@@ -373,16 +382,16 @@ button {
     bottom: 15px;
     right: -15px;
     z-index: 2;
-    background: #19172d;
-    border: 1px solid rgba(190, 100, 255, 0.3);
+    background: #0d1d12;
+    border: 1px solid rgba(74, 222, 27, 0.3);
     padding: 13px 16px;
     border-radius: 9px;
     font-size: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
 .floating-badge span {
-    color: var(--purple-light);
+    color: var(--green-light);
     margin-right: 6px;
 }
 
@@ -393,7 +402,7 @@ button {
 
 .services-preview {
     padding: 90px 8%;
-    background: #0c0c20;
+    background: var(--surface-2);
     border-top: 1px solid var(--border);
 }
 
@@ -408,7 +417,7 @@ button {
 }
 
 .section-heading h2 span {
-    color: var(--purple-light);
+    color: var(--green-light);
 }
 
 .service-cards {
@@ -421,8 +430,8 @@ button {
     padding: 30px 25px;
     background: linear-gradient(
         145deg,
-        #15152d,
-        #101020
+        #0e2014,
+        #09160d
     );
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -432,7 +441,7 @@ button {
 
 .service-card:hover {
     transform: translateY(-6px);
-    border-color: rgba(190, 100, 255, 0.5);
+    border-color: rgba(74, 222, 27, 0.5);
 }
 
 .service-icon {
@@ -441,9 +450,9 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(163, 43, 250, 0.13);
-    color: var(--purple-light);
-    border: 1px solid rgba(163, 43, 250, 0.2);
+    background: rgba(34, 197, 94, 0.13);
+    color: var(--green-light);
+    border: 1px solid rgba(34, 197, 94, 0.25);
     border-radius: 10px;
     font-size: 23px;
     margin-bottom: 22px;
@@ -452,6 +461,7 @@ button {
 .service-card h3 {
     font-size: 18px;
     margin-bottom: 12px;
+    color: var(--silver);
 }
 
 .service-card p {
@@ -462,7 +472,7 @@ button {
 }
 
 .service-card a {
-    color: var(--purple-light);
+    color: var(--green-light);
     font-size: 13px;
     font-weight: bold;
 }
@@ -654,7 +664,7 @@ button {
     background:
         radial-gradient(
             ellipse at top,
-            rgba(130, 35, 220, 0.18),
+            rgba(34, 197, 94, 0.18),
             transparent 65%
         );
 }
@@ -666,7 +676,7 @@ button {
 }
 
 .page-hero h1 span {
-    color: var(--purple-light);
+    color: var(--green-light);
 }
 
 .page-hero > p:last-child {
@@ -728,7 +738,7 @@ button {
     padding-left: 20px;
     margin-bottom: 10px;
 
-    color: #d0cee0;
+    color: #cfe3d6;
     font-size: 12px;
 }
 
@@ -738,7 +748,7 @@ button {
     position: absolute;
     left: 0;
 
-    color: var(--purple-light);
+    color: var(--green-light);
     font-weight: bold;
 }
 
@@ -749,7 +759,7 @@ button {
     display: inline-block;
     margin-top: auto;
 
-    color: var(--purple-light);
+    color: var(--green-light);
     font-size: 13px;
     font-weight: bold;
 
@@ -757,7 +767,7 @@ button {
 }
 
 .service-link:hover {
-    color: white;
+    color: var(--silver);
     transform: translateX(4px);
 }
 
@@ -770,14 +780,14 @@ button {
 
     text-align: center;
 
-    border: 1px solid rgba(190, 100, 255, 0.25);
+    border: 1px solid rgba(74, 222, 27, 0.25);
     border-radius: 15px;
 
     background:
         radial-gradient(
             ellipse at top,
-            rgba(130, 35, 220, 0.20),
-            #111127 75%
+            rgba(34, 197, 94, 0.20),
+            var(--surface) 75%
         );
 }
 
@@ -866,7 +876,7 @@ button {
 
 .about-content h2 span {
     display: block;
-    color: var(--purple-light);
+    color: var(--green-light);
 }
 
 .about-content > p:not(.section-label) {
@@ -899,7 +909,7 @@ button {
     width: 280px;
     height: 280px;
 
-    background: rgba(163, 43, 250, 0.22);
+    background: rgba(34, 197, 94, 0.22);
 
     filter: blur(85px);
     border-radius: 50%;
@@ -917,15 +927,15 @@ button {
 
     background: linear-gradient(
         145deg,
-        #19152f,
-        #0d0d20
+        #0f2415,
+        #07120a
     );
 
-    border: 1px solid rgba(190, 100, 255, 0.3);
+    border: 1px solid rgba(74, 222, 27, 0.3);
 
     border-radius: 18px;
 
-    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
 }
 
 
@@ -941,17 +951,17 @@ button {
 
     margin: 0 auto 25px;
 
-    border: 2px solid var(--purple-light);
+    border: 2px solid var(--green-light);
     border-radius: 25px;
 
-    color: white;
+    color: var(--silver);
 
     font-size: 65px;
     font-weight: 900;
 
-    text-shadow: 0 0 25px var(--purple);
+    text-shadow: 0 0 25px var(--green);
 
-    box-shadow: 0 0 35px rgba(163, 43, 250, 0.2);
+    box-shadow: 0 0 35px rgba(34, 197, 94, 0.25);
 }
 
 .about-logo-card h2 {
@@ -960,7 +970,7 @@ button {
 }
 
 .about-logo-card h2 span {
-    color: var(--purple-light);
+    color: var(--green-light);
 }
 
 .about-logo-card > p {
@@ -978,7 +988,7 @@ button {
 .values-section {
     padding: 80px 8%;
 
-    background: #0c0c20;
+    background: var(--surface-2);
 
     border-top: 1px solid var(--border);
 }
@@ -995,7 +1005,7 @@ button {
 .value-card {
     padding: 30px 25px;
 
-    background: #141429;
+    background: #0c1b11;
 
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -1006,12 +1016,13 @@ button {
 .value-card:hover {
     transform: translateY(-5px);
 
-    border-color: rgba(190, 100, 255, 0.45);
+    border-color: rgba(74, 222, 27, 0.45);
 }
 
 .value-card h3 {
     font-size: 19px;
     margin-bottom: 12px;
+    color: var(--silver);
 }
 
 .value-card p {
@@ -1053,8 +1064,8 @@ button {
 .contact-section {
     min-height: 100vh;
     padding: 120px 8% 80px;
-    background: #050505;
-    color: #ffffff;
+    background: var(--background);
+    color: var(--text);
 }
 
 .contact-heading {
@@ -1066,7 +1077,7 @@ button {
 .contact-heading h1 {
     font-size: clamp(32px, 5vw, 52px);
     margin-bottom: 20px;
-    color: #ffffff;
+    color: var(--text);
 }
 
 .contact-heading h1::after {
@@ -1074,14 +1085,14 @@ button {
     display: block;
     width: 100px;
     height: 4px;
-    background: #008cff;
+    background: var(--green);
     margin: 20px auto 0;
     border-radius: 10px;
-    box-shadow: 0 0 15px #008cff;
+    box-shadow: 0 0 15px var(--green);
 }
 
 .contact-heading p {
-    color: #aaaaaa;
+    color: var(--text-muted);
     font-size: 17px;
     line-height: 1.8;
 }
@@ -1097,14 +1108,14 @@ button {
 
 .contact-info,
 .contact-form {
-    background: #0d0d0d;
+    background: var(--surface);
     padding: 35px;
-    border: 1px solid #222222;
+    border: 1px solid #153020;
     border-radius: 18px;
 }
 
 .contact-info {
-    border-top: 3px solid #008cff;
+    border-top: 3px solid var(--green);
 }
 
 .contact-info h2 {
@@ -1113,23 +1124,23 @@ button {
 }
 
 .contact-info > p {
-    color: #aaaaaa;
+    color: var(--text-muted);
     line-height: 1.8;
     margin-bottom: 35px;
 }
 
 .contact-item {
     padding: 18px 0;
-    border-bottom: 1px solid #222222;
+    border-bottom: 1px solid #153020;
 }
 
 .contact-item h3 {
-    color: #008cff;
+    color: var(--green-light);
     margin-bottom: 10px;
 }
 
 .contact-item p {
-    color: #cccccc;
+    color: #cfe3d6;
     overflow-wrap: anywhere;
 }
 
@@ -1140,7 +1151,7 @@ button {
 }
 
 .contact-form label {
-    color: #eeeeee;
+    color: var(--silver);
     font-size: 14px;
     margin-top: 8px;
 }
@@ -1149,10 +1160,10 @@ button {
 .contact-form textarea {
     width: 100%;
     padding: 14px;
-    background: #151515;
-    border: 1px solid #333333;
+    background: #0e2014;
+    border: 1px solid #1f4a2e;
     border-radius: 8px;
-    color: #ffffff;
+    color: var(--text);
     font-family: inherit;
     font-size: 15px;
     outline: none;
@@ -1161,8 +1172,8 @@ button {
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-    border-color: #008cff;
-    box-shadow: 0 0 10px #008cff33;
+    border-color: var(--green);
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.2);
 }
 
 .contact-form textarea {
@@ -1173,8 +1184,8 @@ button {
 .contact-form .btn {
     margin-top: 15px;
     padding: 15px;
-    background: #008cff;
-    color: #ffffff;
+    background: var(--green);
+    color: var(--on-green);
     border: none;
     border-radius: 8px;
     font-size: 16px;
@@ -1184,8 +1195,8 @@ button {
 }
 
 .contact-form .btn:hover {
-    background: #006dcc;
-    box-shadow: 0 0 20px #008cff66;
+    background: var(--green-dark);
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
     transform: translateY(-2px);
 }
 
@@ -1193,9 +1204,9 @@ button {
 footer {
     text-align: center;
     padding: 25px 15px;
-    background: #030303;
-    color: #888888;
-    border-top: 1px solid #1c1c1c;
+    background: #040a06;
+    color: #7f958a;
+    border-top: 1px solid #12261a;
 }
 
 /* جعل صفحة التواصل مناسبة للموبايل */
@@ -1225,8 +1236,8 @@ footer {
 .quote-section {
     min-height: 100vh;
     padding: 120px 8% 80px;
-    background: #050505;
-    color: #ffffff;
+    background: var(--background);
+    color: var(--text);
 }
 
 .quote-heading {
@@ -1238,7 +1249,7 @@ footer {
 .quote-label {
     display: inline-block;
     margin-bottom: 20px;
-    color: #008cff;
+    color: var(--green-light);
     font-size: 13px;
     font-weight: bold;
     letter-spacing: 4px;
@@ -1251,12 +1262,12 @@ footer {
 }
 
 .quote-heading h1 span {
-    color: #008cff;
-    text-shadow: 0 0 25px #008cff55;
+    color: var(--green-light);
+    text-shadow: 0 0 25px rgba(74, 222, 27, 0.35);
 }
 
 .quote-heading p {
-    color: #aaaaaa;
+    color: var(--text-muted);
     font-size: 17px;
     line-height: 1.8;
 }
@@ -1267,10 +1278,10 @@ footer {
     max-width: 900px;
     margin: auto;
     padding: 40px;
-    background: #0d0d0d;
-    border: 1px solid #222222;
+    background: var(--surface);
+    border: 1px solid #153020;
     border-radius: 18px;
-    box-shadow: 0 0 40px #008cff0a;
+    box-shadow: 0 0 40px rgba(34, 197, 94, 0.05);
 }
 
 /* تقسيم الحقول إلى عمودين */
@@ -1294,7 +1305,7 @@ footer {
 
 .form-group label {
     margin-bottom: 10px;
-    color: #eeeeee;
+    color: var(--silver);
     font-size: 14px;
     font-weight: 600;
 }
@@ -1306,9 +1317,9 @@ footer {
 .form-group textarea {
     width: 100%;
     padding: 15px;
-    background: #151515;
-    color: #ffffff;
-    border: 1px solid #333333;
+    background: #0e2014;
+    color: var(--text);
+    border: 1px solid #1f4a2e;
     border-radius: 8px;
     font-family: inherit;
     font-size: 14px;
@@ -1319,13 +1330,13 @@ footer {
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-    border-color: #008cff;
-    box-shadow: 0 0 12px #008cff25;
+    border-color: var(--green);
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.2);
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-    color: #777777;
+    color: #6b8574;
 }
 
 .form-group select {
@@ -1333,8 +1344,8 @@ footer {
 }
 
 .form-group select option {
-    background: #151515;
-    color: #ffffff;
+    background: #0e2014;
+    color: var(--text);
 }
 
 .form-group textarea {
@@ -1352,8 +1363,8 @@ footer {
     gap: 15px;
     width: 100%;
     padding: 17px;
-    background: #008cff;
-    color: #ffffff;
+    background: var(--green);
+    color: var(--on-green);
     border: none;
     border-radius: 8px;
     font-size: 16px;
@@ -1368,8 +1379,8 @@ footer {
 }
 
 .quote-submit:hover {
-    background: #006dcc;
-    box-shadow: 0 0 25px #008cff55;
+    background: var(--green-dark);
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.4);
     transform: translateY(-2px);
 }
 
@@ -1379,7 +1390,7 @@ footer {
 
 .quote-note {
     margin-top: 20px;
-    color: #777777;
+    color: #6b8574;
     font-size: 13px;
     text-align: center;
     line-height: 1.7;
@@ -1413,7 +1424,7 @@ footer {
 }
 /* ==========================================
    NASQLY UI - PREMIUM ANIMATIONS
-   حركات وتأثيرات احترافية باللون الأزرق
+   حركات وتأثيرات احترافية باللون الأخضر
    ========================================== */
 
 /* 1. حركة ظهور الصفحة */
@@ -1442,8 +1453,8 @@ h2 {
 h1:hover,
 h2:hover {
     text-shadow:
-        0 0 10px rgba(0, 153, 255, 0.7),
-        0 0 25px rgba(0, 153, 255, 0.4);
+        0 0 10px rgba(74, 222, 27, 0.6),
+        0 0 25px rgba(34, 197, 94, 0.4);
 }
 
 /* 3. تأثير احترافي للأزرار */
@@ -1461,8 +1472,8 @@ button:hover,
 input[type="submit"]:hover {
     transform: translateY(-3px);
     box-shadow:
-        0 0 10px rgba(0, 153, 255, 0.7),
-        0 0 25px rgba(0, 153, 255, 0.3);
+        0 0 10px rgba(74, 222, 27, 0.6),
+        0 0 25px rgba(34, 197, 94, 0.3);
 }
 
 button:active,
@@ -1483,8 +1494,8 @@ input[type="submit"]:active {
 .service-card:hover,
 .services .card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 10px 30px rgba(0, 153, 255, 0.18);
-    border-color: #0099ff;
+    box-shadow: 0 10px 30px rgba(34, 197, 94, 0.2);
+    border-color: var(--green);
 }
 
 /* 5. تأثير توهج للروابط */
@@ -1493,7 +1504,7 @@ a {
 }
 
 a:hover {
-    text-shadow: 0 0 8px rgba(0, 153, 255, 0.5);
+    text-shadow: 0 0 8px rgba(74, 222, 27, 0.5);
 }
 
 /* 6. حركة حقول النماذج */
@@ -1509,8 +1520,8 @@ input:focus,
 textarea:focus,
 select:focus {
     outline: none;
-    border-color: #0099ff;
-    box-shadow: 0 0 12px rgba(0, 153, 255, 0.25);
+    border-color: var(--green);
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.25);
 }
 
 /* 7. مراعاة الأشخاص الذين يفضلون تقليل الحركة */
